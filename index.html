@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>一链一险 · 山区特色作物气象指数种植保险（演示）</title>
+<style>
+  :root{
+    --ink:#15332b; --ink2:#46574f; --line:#dde3da;
+    --brand:#1f6f54; --brand-d:#174f3c; --brand-l:#e7f1ec;
+    --accent:#c9772a; --accent-l:#fbf0e2; --warn:#b3452f;
+    --bg:#f5f3ec; --card:#ffffff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55;
+    font-size:15px;
+  }
+  .app{max-width:860px; margin:0 auto; padding-bottom:48px; min-height:100vh;}
+  header.top{
+    position:sticky; top:0; z-index:20;
+    background:var(--brand-d); color:#fff;
+    padding:14px 18px 12px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; min-width:0;}
+  .logo{
+    width:34px; height:34px; border-radius:9px; background:#f2d9a8; color:var(--brand-d);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:17px; flex:none;
+  }
+  .brand h1{font-size:17px; margin:0; font-weight:700; letter-spacing:.5px; white-space:nowrap;}
+  .brand p{margin:0; font-size:11px; opacity:.78; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .badge{font-size:11px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); color:#fff; padding:2px 8px; border-radius:99px; flex:none;}
+  nav.tabs{
+    position:sticky; top:61px; z-index:19;
+    background:#fff; border-bottom:1px solid var(--line);
+    display:flex; gap:4px; overflow-x:auto; padding:8px 12px;
+    scrollbar-width:none;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  nav.tabs button{
+    flex:none; border:1px solid transparent; background:transparent; color:var(--ink2);
+    font-size:14px; padding:7px 13px; border-radius:99px; cursor:pointer; font-family:inherit; white-space:nowrap;
+  }
+  nav.tabs button.active{background:var(--brand); color:#fff; font-weight:600;}
+  main{padding:16px 16px 0;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px;}
+  .card.tight{padding:13px 15px;}
+  h2.sec{margin:6px 0 10px; font-size:19px; letter-spacing:.3px;}
+  h3.sub{margin:0 0 8px; font-size:15px; font-weight:700;}
+  .muted{color:var(--ink2); font-size:12.5px;}
+  .small{font-size:12px;}
+  .tag{display:inline-block; font-size:11px; padding:1px 8px; border-radius:99px; background:var(--brand-l); color:var(--brand-d); margin-right:4px;}
+  .tag.amber{background:var(--accent-l); color:#8a4d12;}
+  .tag.red{background:#f8e5e0; color:var(--warn);}
+  .kpis{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:12px 0 2px;}
+  .kpi{background:var(--brand-l); border-radius:12px; padding:11px 12px;}
+  .kpi b{display:block; font-size:22px; line-height:1.2; color:var(--brand-d); font-variant-numeric:tabular-nums;}
+  .kpi span{font-size:12px; color:var(--ink2);}
+  .hero{background:linear-gradient(180deg,#eef6f1 0%,#ffffff 100%); border:1px solid #cfe2d8;}
+  .hero .slogan{font-size:20px; font-weight:800; margin:2px 0 6px;}
+  .hero .lead{color:var(--ink2); font-size:13.5px; margin:0;}
+  .structure{display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px;}
+  .layer{display:flex; align-items:flex-start; gap:10px; border:1px solid var(--line); border-radius:10px; padding:9px 11px; background:#fff;}
+  .layer .no{width:22px; height:22px; border-radius:6px; background:var(--brand); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center; flex:none; margin-top:1px;}
+  .layer b{font-size:14px;}
+  .layer span{display:block; font-size:12.5px; color:var(--ink2);}
+  .form-row{margin:12px 0 0;}
+  .form-row label.lbl{display:flex; justify-content:space-between; font-size:13px; color:var(--ink2); margin-bottom:6px;}
+  select, input[type=number], input[type=text]{
+    width:100%; font-family:inherit; font-size:15px; color:var(--ink);
+    background:#fff; border:1px solid #cdd8d0; border-radius:10px; padding:9px 11px; outline:none;
+  }
+  select:focus, input:focus{border-color:var(--brand); box-shadow:0 0 0 3px rgba(31,111,84,.12);}
+  input[type=range]{width:100%; accent-color:var(--brand);}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .matrix{width:100%; border-collapse:collapse; margin-top:8px; font-size:12px; font-variant-numeric:tabular-nums;}
+  .matrix th, .matrix td{border:1px solid #e3e9e2; padding:6px 4px; text-align:center; cursor:pointer;}
+  .matrix th{background:#f3f7f3; font-weight:600; color:var(--ink2); cursor:default; font-size:11.5px;}
+  .matrix td{background:#fff;}
+  .matrix td.hl{background:var(--brand); color:#fff; font-weight:700;}
+  .matrix td.anchor{outline:2px solid var(--accent); outline-offset:-3px;}
+  .result{background:#f2f8f5; border:1px solid #cfe2d8; border-radius:12px; padding:13px 15px; margin-top:12px;}
+  .result .big{font-size:30px; font-weight:800; color:var(--brand-d); font-variant-numeric:tabular-nums; line-height:1.15;}
+  .result .row{display:flex; justify-content:space-between; align-items:baseline;}
+  .kv{display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-top:10px; font-size:13px;}
+  .kv div{display:flex; justify-content:space-between; gap:8px; border-bottom:1px dashed #dfe6df; padding:3px 0;}
+  .kv span:first-child{color:var(--ink2);}
+  .kv span:last-child{font-weight:600; font-variant-numeric:tabular-nums; text-align:right;}
+  .formula{font-size:12px; color:var(--ink2); background:#faf9f4; border:1px dashed #ddd6c2; border-radius:10px; padding:9px 11px; margin-top:10px; line-height:1.7;}
+  .verdict{border-radius:12px; padding:13px 15px; margin-top:12px; font-weight:600;}
+  .verdict.yes{background:#e7f4ec; border:1px solid #bfe0cd; color:#14532d;}
+  .verdict.no{background:#f7f7f2; border:1px solid #e0dfd2; color:#5a5f51;}
+  .verdict .vtitle{font-size:17px; font-weight:800;}
+  .steps{list-style:none; margin:10px 0 0; padding:0;}
+  .steps li{position:relative; padding:0 0 12px 24px; font-size:13px; color:var(--ink2);}
+  .steps li:before{content:""; position:absolute; left:6px; top:6px; bottom:-6px; width:2px; background:#d4e3da;}
+  .steps li:last-child:before{display:none;}
+  .steps li:after{content:""; position:absolute; left:2px; top:4px; width:10px; height:10px; border-radius:50%; background:var(--brand);}
+  .steps li b{color:var(--ink);}
+  .modules{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;}
+  .mod{border:1px solid var(--line); border-radius:12px; padding:11px 12px; background:#fff;}
+  .mod.off{background:#faf9f6; color:#8a8f85;}
+  .mod b{font-size:14px; display:block;}
+  .mod p{margin:4px 0 6px; font-size:12px; color:var(--ink2);}
+  .mod .st{font-size:11.5px; font-weight:600;}
+  .mod.open .st{color:var(--brand);}
+  .mod.off .st{color:#9a9a8e;}
+  .checks{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; font-size:13px;}
+  .checks label{display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:9px; padding:7px 9px; cursor:pointer; background:#fff;}
+  .checks input{accent-color:var(--brand); width:16px; height:16px;}
+  .seg{display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;}
+  .seg button{border:1px solid #cdd8d0; background:#fff; color:var(--ink2); font-family:inherit; font-size:13px; padding:7px 12px; border-radius:99px; cursor:pointer;}
+  .seg button.on{background:var(--brand); border-color:var(--brand); color:#fff; font-weight:600;}
+  table.plain{width:100%; border-collapse:collapse; font-size:13px; margin-top:6px; font-variant-numeric:tabular-nums;}
+  table.plain th, table.plain td{padding:7px 6px; border-bottom:1px solid #e7ece5; text-align:right;}
+  table.plain th:first-child, table.plain td:first-child{text-align:left;}
+  table.plain th{color:var(--ink2); font-weight:600; font-size:12px; background:#f6f8f5;}
+  .pos{color:#177245; font-weight:700;}
+  .neg{color:var(--warn); font-weight:700;}
+  .chartwrap{overflow-x:auto;}
+  svg.chart{display:block; width:100%; height:auto; margin-top:6px;}
+  footer.foot{padding:6px 18px 20px; font-size:11.5px; color:#7b837a; line-height:1.7;}
+  .hint{font-size:12px; color:var(--ink2); margin-top:8px;}
+  .pill-note{font-size:12px; background:#fbf7ec; border:1px solid #efe2c4; color:#6f5621; border-radius:9px; padding:8px 10px; margin-top:10px;}
+  .mod{cursor:pointer; transition:border-color .15s, box-shadow .15s;}
+  .mod:hover{border-color:#9dc3ae; box-shadow:0 2px 10px rgba(31,111,84,.08);}
+  .mod .more{display:inline-block; margin-top:7px; font-size:12px; color:var(--brand); font-weight:600;}
+  /* 搜索框 */
+  .searchbox{display:flex; gap:8px; margin-top:6px;}
+  .searchbox input{flex:1;}
+  .searchbox button{
+    flex:none; border:none; background:var(--brand); color:#fff; font-family:inherit;
+    font-size:15px; font-weight:600; padding:0 18px; border-radius:10px; cursor:pointer;
+  }
+  .hotkeys{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px;}
+  .hotkeys button{
+    border:1px solid #cdd8d0; background:#fff; color:var(--ink2); font-family:inherit;
+    font-size:13px; padding:5px 12px; border-radius:99px; cursor:pointer;
+  }
+  .hotkeys button:hover{border-color:var(--brand); color:var(--brand);}
+  .risk-entry{display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer;}
+  .risk-entry b{font-size:15px;}
+  .risk-entry .arrow{color:var(--brand); font-weight:700; white-space:nowrap;}
+  .risk-entry:hover{background:#fcfbf6;}
+  /* 弹层 */
+  .modal-mask{
+    position:fixed; inset:0; z-index:50; background:rgba(15,30,24,.48);
+    display:flex; align-items:flex-end; justify-content:center; padding:0;
+  }
+  .modal{
+    background:#fff; width:100%; max-width:720px; max-height:88vh; overflow-y:auto;
+    border-radius:18px 18px 0 0; padding:0 0 18px; box-shadow:0 -8px 30px rgba(0,0,0,.18);
+    animation:up .2s ease-out;
+  }
+  @keyframes up{from{transform:translateY(24px); opacity:.4;} to{transform:translateY(0); opacity:1;}}
+  .modal-head{
+    position:sticky; top:0; background:#fff; z-index:2; padding:14px 16px 10px;
+    border-bottom:1px solid var(--line); display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+  }
+  .modal-head h3{margin:0; font-size:18px;}
+  .modal-head p{margin:2px 0 0; font-size:12.5px; color:var(--ink2);}
+  .modal-close{
+    flex:none; border:none; background:#f0f2ed; color:var(--ink2); width:30px; height:30px;
+    border-radius:50%; font-size:16px; line-height:1; cursor:pointer; font-family:inherit;
+  }
+  .modal-body{padding:14px 16px 0;}
+  .modal-body h4{margin:14px 0 6px; font-size:14.5px;}
+  .modal-body h4:first-child{margin-top:0;}
+  .modal-body p{margin:6px 0; font-size:13.5px;}
+  .modal-body ul{margin:6px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink2);}
+  .modal-body ul li{margin-bottom:4px;}
+  .modal-body ul li b{color:var(--ink);}
+  .riskbox{background:#fdf6ee; border:1px solid #efdcc2; border-radius:11px; padding:11px 13px; font-size:12.5px; color:#6b5526; line-height:1.7;}
+  .riskbox b{color:#7a4d12;}
+  @media (min-width:640px){
+    .modal-mask{align-items:center; padding:24px;}
+    .modal{border-radius:16px; max-height:84vh;}
+  }
+  @media (max-width:520px){
+    .modules{grid-template-columns:1fr;}
+    .kpis{grid-template-columns:1fr 1fr;}
+    .row2{grid-template-columns:1fr;}
+  }
+  @media (min-width:760px){
+    body{font-size:15.5px;}
+    main{padding:20px 22px 0;}
+  }
+  /* ===== 出处小标 ===== */
+  .srcbtn{display:inline-flex; align-items:center; gap:3px; border:1px solid #cfdcd3; background:#f4f8f5; color:var(--brand-d);
+    font-size:11px; padding:1px 8px; border-radius:99px; cursor:pointer; font-family:inherit; vertical-align:middle; margin-left:6px; font-weight:500;}
+  .srcbtn:hover{background:var(--brand); color:#fff; border-color:var(--brand);}
+  .srcrow{display:flex; justify-content:flex-end; margin:2px 0 6px;}
+  /* ===== 热力图 / 柱状图 ===== */
+  .heatwrap{overflow-x:auto; margin-top:4px;}
+  .heat{display:block; width:100%; min-width:420px; height:auto;}
+  .heat rect{cursor:pointer;}
+  .heattip{font-size:12px; color:var(--ink2); margin:6px 0 0; line-height:1.8;}
+  .sw{display:inline-block; width:12px; height:10px; border-radius:2px; vertical-align:-1px; margin:0 3px 0 8px; border:1px solid rgba(0,0,0,.08);}
+  .barsvg{display:block; width:100%; max-width:520px; height:auto; margin:4px auto 0;}
+  /* ===== 一键导览 ===== */
+  .tourbar{position:fixed; left:50%; transform:translateX(-50%); bottom:14px; z-index:80; width:calc(100% - 24px); max-width:720px;
+    background:#12261f; color:#fff; border-radius:16px; padding:12px 14px; box-shadow:0 10px 30px rgba(0,0,0,.3); display:flex; flex-direction:column; gap:7px;}
+  .tourbar .t-top{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; color:#9fc4b4;}
+  .tourbar .t-title{font-size:15px; font-weight:700; color:#fff;}
+  .tourbar .t-talk{font-size:13px; line-height:1.65; color:#dce9e2;}
+  .tourbar .t-btns{display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;}
+  .tourbar button{border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.08); color:#fff; font-family:inherit; font-size:13px; padding:6px 13px; border-radius:99px; cursor:pointer;}
+  .tourbar button.primary{background:#f2d9a8; color:#12261f; border-color:#f2d9a8; font-weight:700;}
+  .tourbar button:disabled{opacity:.35; cursor:default;}
+  .tour-hl{outline:3px solid #e9a13b; outline-offset:3px; border-radius:12px;}
+  body.touring main{padding-bottom:190px;}
+  body.touring .modal{padding-bottom:170px;}
+  body.touring .fab{display:none;}
+  body.touring .toast{bottom:220px;}
+  /* ===== 演示工具 FAB ===== */
+  .fab{position:fixed; right:16px; bottom:16px; z-index:45; border:none; border-radius:99px; background:var(--brand-d); color:#fff;
+    font-family:inherit; font-size:13px; font-weight:600; padding:10px 15px; box-shadow:0 6px 18px rgba(23,79,60,.35); cursor:pointer;}
+  .fab:hover{background:var(--brand);}
+  .tool-list{display:grid; gap:8px; margin-bottom:10px;}
+  .tool-btn{display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; border:1px solid var(--line); background:#fff; border-radius:12px; padding:11px 12px; cursor:pointer; font-family:inherit; color:var(--ink);}
+  .tool-btn:hover{border-color:var(--brand); background:#f7fbf8;}
+  .tool-btn b{display:block; font-size:14px;}
+  .tool-btn em{display:block; font-style:normal; font-size:12px; color:var(--ink2); margin-top:1px;}
+  .tool-btn .ic{font-size:18px; line-height:1.2; flex:none; width:22px; text-align:center;}
+  .kbd{display:inline-block; border:1px solid #cfd8d2; border-bottom-width:2px; border-radius:5px; padding:0 6px; font-size:11.5px; background:#fafbf9; margin:0 2px;}
+  /* ===== 摘要卡 ===== */
+  .mini-btn{margin-top:10px; border:1px solid var(--brand); background:#fff; color:var(--brand-d); font-family:inherit; font-size:13px; padding:7px 14px; border-radius:99px; cursor:pointer; font-weight:600;}
+  .mini-btn:hover{background:var(--brand); color:#fff;}
+  .sum-card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; font-size:13px; line-height:1.6;}
+  .sum-card h3{margin:0 0 2px; font-size:17px;}
+  .sum-card .sum-meta{color:var(--ink2); font-size:11.5px; margin-bottom:6px;}
+  .sum-card h4{margin:10px 0 2px; font-size:13px; color:var(--brand-d);}
+  .sum-card table{width:100%; border-collapse:collapse; margin:4px 0 4px; font-size:12.5px;}
+  .sum-card th,.sum-card td{border-bottom:1px solid #e6ebe4; padding:5px 6px; text-align:left; vertical-align:top;}
+  .sum-card th{color:var(--ink2); font-weight:600; width:44%;}
+  .sum-foot{margin-top:10px; padding-top:8px; border-top:1px dashed #c9d4cc; color:var(--ink2); font-size:11px; line-height:1.65;}
+  .toast{position:fixed; left:50%; bottom:84px; transform:translateX(-50%); background:rgba(18,38,31,.94); color:#fff; padding:9px 16px; border-radius:99px; font-size:13px; z-index:90; box-shadow:0 6px 20px rgba(0,0,0,.25); transition:opacity .35s; opacity:0; pointer-events:none; white-space:nowrap;}
+  #printCard{display:none;}
+  @media print{
+    body{background:#fff !important;}
+    body.printing .app, body.printing .fab, body.printing .tourbar, body.printing .toast, body.printing #modalRoot{display:none !important;}
+    body.printing #printCard{display:block !important; color:#000;}
+    body.printing #printCard .sum-card{border:none; padding:0; border-radius:0; font-size:12.5px;}
+    @page{size:A4; margin:14mm;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">链</div>
+      <div>
+        <h1>一链一险</h1>
+        <p>山区特色作物气象指数种植保险 · 交互演示</p>
+      </div>
+    </div>
+    <span class="badge">演示版</span>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+  <main id="view"></main>
+
+  <footer class="foot">
+    数据口径来自项目策划书与 PPT；费率矩阵除 600–700 米 / 3 月 16–30 日（3.21%）与 400–500 米对比档（1.40%）为项目演算值外，其余格为按“海拔每升高 100 米接近翻倍、时段每后移半月回落一半以上”规律生成的示例值，待本地气象序列回填。
+  </footer>
+  <div id="modalRoot"></div>
+</div>
+<div id="tourRoot"></div>
+<div id="printCard"></div>
+<button class="fab" id="fabBtn" type="button" onclick="openTools()">⚙ 演示工具</button>
+
+<script>
+/* =========================================================
+   状态与数据
+   ========================================================= */
+const ALT = ['400–500米','500–600米','600–700米','700–800米','800–900米','900–1000米'];
+const PERIOD = ['3月1–15日','3月16–30日','3月31–4月15日','4月16–30日'];
+
+/* 纯费率示例矩阵（%） */
+const PURE = [
+  [1.80, 1.40, 0.60, 0.30],
+  [2.60, 2.10, 0.85, 0.42],
+  [4.00, 3.21, 1.15, 0.55],
+  [5.00, 4.00, 1.30, 0.70],
+  [5.80, 4.60, 1.40, 0.85],
+  [6.40, 5.00, 1.50, 1.00]
+];
+const ANCHOR = { alt: 2, period: 1 }; // 3.21% 演算示例格
+
+const SUB = 0.15, EXP = 0.18, PROFIT = 0.05; // 安全附加 / 费用率 / 利润率
+const SUBSIDY = 0.70;                          // 财政补贴比例
+const RATE_CAP = 2000;                         // 亩保额上限
+
+const state = {
+  view: 'home',
+  alt: 2,
+  period: 1,
+  k: 1.00,
+  area: 5000,
+  insuredPerMu: 1250,
+  temp: -1.2,
+  hours: 3,
+  entity: 'coop',
+  flags: { facility: false, labor: false, coldchain: false, brand: false, order: true },
+  orderAmount: 300000,
+  q: '',
+  modal: null
+};
+
+const VIEWS = [
+  ['home', '首页'],
+  ['rate', '费率试算'],
+  ['claim', '理赔模拟'],
+  ['module', '模块装配'],
+  ['finance', '保单融资'],
+  ['ledger', '三年账']
+];
+
+/* =========================================================
+   工具函数
+   ========================================================= */
+const fmt = (n, d = 0) => Number(n).toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d });
+const yuan = n => fmt(n, 0) + ' 元';
+const wan = n => fmt(n / 10000, 1) + ' 万元';
+const pct = (n, d = 2) => n.toFixed(d) + '%';
+
+function pureRate() { return PURE[state.alt][state.period] * state.k; }
+function grossRate(p) { return p * (1 + SUB) / (1 - EXP - PROFIT); }
+
+function rateResult() {
+  const p = pureRate();
+  const g = grossRate(p);
+  const insured = Math.min(state.insuredPerMu, RATE_CAP);
+  const perMu = insured * g / 100;
+  const total = perMu * state.area;
+  return {
+    p, g, insured, perMu, total,
+    subsidy: total * SUBSIDY,
+    self: total * (1 - SUBSIDY),
+    selfPerMu: perMu * (1 - SUBSIDY),
+    insuredTotal: insured * state.area
+  };
+}
+
+/* =========================================================
+   各视图渲染
+   ========================================================= */
+function viewHome() {
+  return `
+  <section class="card tight">
+    <h3 class="sub">查作物</h3>
+    <div class="searchbox">
+      <input id="cropInput" type="text" placeholder="输入作物名，如：茶叶、草莓、花椒" value="${state.q || ''}" onkeydown="if(event.key==='Enter'){doSearch()}">
+      <button type="button" onclick="doSearch()">查询</button>
+    </div>
+    <div class="hotkeys">
+      ${['茶叶', '高山蔬菜', '道地药材', '草莓', '花椒', '甜叶菊'].map(c => `<button type="button" onclick="searchCrop('${c}')">${c}</button>`).join('')}
+    </div>
+    <div class="hint">首批承保清单：茶叶、高山蔬菜、道地药材；其余作物展示案例或通用规则。</div>
+  </section>
+
+  <section class="card hero">
+    <span class="tag">山区特色作物 · 气象指数种植保险</span>
+    <div class="slogan">从保一亩田，到保一条链</div>
+    <p class="lead">以低温霜冻为主险、物化成本托底，另设加工流通、质量品牌、后端销售三个可选模块；保单还能变成可贷款的信用资产。</p>
+    <div class="kpis">
+      <div class="kpi"><b>8.7%</b><span>特色农险平均覆盖率</span></div>
+      <div class="kpi"><b>4.6×</b><span>同县纯费率最大差距</span></div>
+      <div class="kpi"><b>4.8%</b><span>A 县高山茶毛费率（示例）</span></div>
+      <div class="kpi"><b>T+7</b><span>指数触发后到账</span></div>
+    </div>
+    <div class="srcrow" style="margin-bottom:0">${src('kpi', '这四个数字的出处')}</div>
+  </section>
+
+  <section class="card">
+    <h2 class="sec">产品是怎么搭起来的</h2>
+    <div class="structure">
+      <div class="layer"><div class="no">1</div><div><b>主险 · 低温霜冻气象指数</b><span>约定气象站实测触发，不逐户勘查；按偏离度分 40% / 60% / 80% 三档赔付</span></div></div>
+      <div class="layer"><div class="no">2</div><div><b>附加 · 物化成本托底</b><span>保额＝物化成本×1.2，上限 2,000 元/亩；只保成本、不保预期收益</span></div></div>
+      <div class="layer"><div class="no">3</div><div><b>可选模块 · 加工流通 / 质量品牌 / 后端销售</b><span>冷链在途腐损（时间＋温度双条件）、食安与地理标志、产地价格与收入</span></div></div>
+      <div class="layer"><div class="no">4</div><div><b>保单增信 · 保单＋订单双质押</b><span>合作社凭保单申请优惠农贷，受托支付、回款进监管账户</span></div></div>
+    </div>
+    <p class="hint">点上方标签，依次体验：费率试算 → 理赔模拟 → 模块装配 → 保单融资 → 三年账。也可以点右下角“⚙ 演示工具 → 一键导览”，自动走完整套流程。</p>
+  </section>
+
+  <section class="card">
+    <h3 class="sub">三个关键数字（策划书口径）${src('homeKv', '出处')}</h3>
+    <div class="kv" style="grid-template-columns:1fr;">
+      <div><span>首年试点</span><span>5,000 亩 · 保额 625 万元 · 保费 30 万元</span></div>
+      <div><span>农户负担</span><span>财政补 70%，农户自缴 18 元/亩（600–700 米带）</span></div>
+      <div><span>三年测算</span><span>第 1 年 −2.4 万 → 第 3 年 +35.6 万，累计 14 万元</span></div>
+      <div><span>再保边界</span><span>赔付率 60%→200%，综合成本率仅 78%→138%</span></div>
+    </div>
+  </section>
+
+  <section class="card tight risk-entry" onclick="openRisk()">
+    <div>
+      <b>风险须知</b>
+      <div class="muted">基差风险、触发条件、除外责任、数据口径与免责说明</div>
+    </div>
+    <div class="arrow">查看 ›</div>
+  </section>`;
+}
+
+function viewRate() {
+  const r = rateResult();
+  const base = PURE[0][1];                 // 400–500米, 3/16–30
+  const gBase = grossRate(base);
+  const perMuBase = 1250 * gBase / 100;
+
+  let matrixRows = ALT.map((name, i) => {
+    const cells = PERIOD.map((_, j) => {
+      const hl = (i === state.alt && j === state.period) ? 'hl' : '';
+      const anchor = (i === ANCHOR.alt && j === ANCHOR.period) ? 'anchor' : '';
+      return `<td class="${hl} ${anchor}" onclick="pickCell(${i},${j})">${PURE[i][j].toFixed(2)}</td>`;
+    }).join('');
+    return `<tr><th>${name}</th>${cells}</tr>`;
+  }).join('');
+
+  return `
+  <h2 class="sec">费率试算</h2>
+  <section class="card tight">
+    <div class="row2">
+      <div class="form-row">
+        <label class="lbl"><span>海拔带</span></label>
+        <select onchange="state.alt=+this.value; render()">
+          ${ALT.map((a, i) => `<option value="${i}" ${i === state.alt ? 'selected' : ''}>${a}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="lbl"><span>保障时段</span></label>
+        <select onchange="state.period=+this.value; render()">
+          ${PERIOD.map((p, i) => `<option value="${i}" ${i === state.period ? 'selected' : ''}>${p}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="form-row">
+        <label class="lbl"><span>承保面积（亩）</span></label>
+        <input type="number" min="50" step="50" value="${state.area}" onchange="state.area=Math.max(50,+this.value||50); render()">
+      </div>
+      <div class="form-row">
+        <label class="lbl"><span>亩保额（元/亩，上限2000）</span></label>
+        <input type="number" min="500" max="2000" step="50" value="${state.insuredPerMu}" onchange="state.insuredPerMu=Math.min(2000,Math.max(500,+this.value||1250)); render()">
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="lbl"><span>地形修正系数 k</span><span id="kval">${state.k.toFixed(2)}</span></label>
+      <input type="range" min="0.90" max="1.10" step="0.01" value="${state.k}" oninput="state.k=+this.value; document.getElementById('kval').textContent=state.k.toFixed(2); render()">
+      <div class="hint">k 取值 0.9–1.1，按坡向、坡位与防风林等局地因素修正（示例取 1.00）。</div>
+    </div>
+  </section>
+
+  <section class="card tight">
+    <h3 class="sub">6 × 4 费率矩阵（纯费率 %）· 点格子切换${src('rateMatrix', '出处')}</h3>
+    <table class="matrix">
+      <thead><tr><th>海拔带 \\ 时段</th>${PERIOD.map(p => `<th>${p}</th>`).join('')}</tr></thead>
+      <tbody>${matrixRows}</tbody>
+    </table>
+    <p class="hint">橙框为策划书 4.3 节演算示例格（600–700 米、3 月 16–30 日，p=21.4%、L=15%、k=1.00 → P=3.21%）。</p>
+
+    <div id="heatBox">
+      <h3 class="sub" style="margin-top:12px">费率热力图：海拔带 × 时段</h3>
+      ${heatmapSVG()}
+      <p class="heattip">颜色越深纯费率越高；橙框为当前选择，虚线框为策划书演算示例格（3.21%）。点格子可直接切换。</p>
+    </div>
+
+    <div class="result">
+      <div class="row"><span class="muted">${ALT[state.alt]} · ${PERIOD[state.period]} · k=${state.k.toFixed(2)}</span><span class="tag amber">毛费率</span></div>
+      <div class="big">${pct(r.g)}</div>
+      <div class="kv">
+        <div><span>纯费率 P</span><span>${pct(r.p)}</span></div>
+        <div><span>亩保额</span><span>${yuan(r.insured)}</span></div>
+        <div><span>亩保费</span><span>${yuan(r.perMu)}</span></div>
+        <div><span>亩自缴（30%）</span><span>${yuan(r.selfPerMu)}</span></div>
+        <div><span>总保额</span><span>${wan(r.insuredTotal)}</span></div>
+        <div><span>总保费</span><span>${wan(r.total)}</span></div>
+        <div><span>财政补贴（70%）</span><span>${wan(r.subsidy)}</span></div>
+        <div><span>农户自缴合计</span><span>${wan(r.self)}</span></div>
+      </div>
+      <button class="mini-btn" type="button" onclick="openSummary()">🖨 生成方案摘要卡</button>
+    </div>
+
+    <div class="formula">
+      P = p × L × k　→　纯费率<br>
+      G = P × (1 + s) ÷ (1 − e − m)，s=15%、e=18%、m=5%　→　毛费率<br>
+      亩保费 = 亩保额 × G；总保费 = 亩保费 × 面积；财政补 70%、农户自缴 30%
+    </div>
+    <div class="srcrow">${src('rateFormula', '公式与参数出处')}</div>
+
+    <div class="pill-note">
+      对比：同县 400–500 米带（3 月 16–30 日）毛费率为 <b>${pct(gBase)}</b>，亩保费约 <b>${yuan(perMuBase)}</b>；若全县统一按 4.8% 收费，低海拔农户每亩要多付 <b>${yuan(60 - perMuBase)}</b>。这就是“按海拔带＋时段分档”的理由。
+    </div>
+  </section>`;
+}
+
+function pickCell(i, j) { state.alt = i; state.period = j; render(); }
+
+function claimResult() {
+  const T = state.temp, H = state.hours;
+  const trigger = (T <= -2) || (T <= 0 && H >= 2);
+  const dev = T < 0 ? Math.min(1, (-T) / 2.5) : 0; // 示例换算：2.5℃ 记为 100%
+  let coef = 0;
+  if (trigger) coef = dev <= 0.30 ? 0.40 : (dev <= 0.60 ? 0.60 : 0.80);
+  const base = Math.min(state.insuredPerMu, RATE_CAP);
+  const insuredTotal = base * state.area;
+  const payout = insuredTotal * coef;
+  return { trigger, dev, coef, insuredTotal, payout };
+}
+
+function viewClaim() {
+  const c = claimResult();
+  const devPct = (c.dev * 100).toFixed(1);
+  const timeStr = (() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 9); // 触发日 + 7 个工作日，粗略按 +9 自然日展示
+    return `${d.getMonth() + 1} 月 ${d.getDate()} 日前后`;
+  })();
+
+  return `
+  <h2 class="sec">理赔模拟</h2>
+  <section class="card tight">
+    <p class="muted" style="margin-top:0">主险责任：约定气象站日最低气温 ≤ 0℃ 且持续 2 小时以上，或 ≤ −2℃。不逐户查勘，按实测与阈值的偏离度分档赔付。</p>
+    <div class="form-row">
+      <label class="lbl"><span>日最低气温</span><span><b>${state.temp.toFixed(1)} ℃</b></span></label>
+      <input type="range" min="-5" max="2" step="0.1" value="${state.temp}" oninput="state.temp=+this.value; render()">
+    </div>
+    <div class="form-row">
+      <label class="lbl"><span>低于 0℃ 的持续时间</span><span><b>${state.hours} 小时</b></span></label>
+      <input type="range" min="0" max="8" step="0.5" value="${state.hours}" oninput="state.hours=+this.value; render()">
+    </div>
+    <div class="hint">当前按 ${fmt(state.area)} 亩、亩保额 ${yuan(Math.min(state.insuredPerMu, RATE_CAP))} 计算（与“费率试算”页联动）。</div>
+
+    <div class="verdict ${c.trigger ? 'yes' : 'no'}" id="verdictBox">
+      <div class="vtitle">${c.trigger ? '触发赔付' : '未达触发条件'}</div>
+      <div class="muted" style="color:inherit; opacity:.85">
+        ${c.trigger ? `偏离度 ${devPct}% → 赔付系数 ${(c.coef * 100).toFixed(0)}%` : '本次不赔；低于阈值不进入赔付流程。'}
+      </div>
+    </div>
+
+    ${c.trigger ? `
+    <div class="result">
+      <div class="row"><span class="muted">预计赔付</span><span class="tag">单次封顶 80% 保额</span></div>
+      <div class="big">${wan(c.payout)}</div>
+      <div class="kv">
+        <div><span>受灾地块保额</span><span>${wan(c.insuredTotal)}</span></div>
+        <div><span>亩均赔付</span><span>${yuan(c.payout / state.area)}</span></div>
+        <div><span>赔付系数</span><span>${(c.coef * 100).toFixed(0)}%</span></div>
+        <div><span>预计到账</span><span>${timeStr}</span></div>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>气象站实测触发</b>：数据自动采集，无需农户报案。</li>
+      <li><b>系统自动判定</b>：按偏离度定档（0–30% → 40%，30–60% → 60%，超过 60% → 80%）。</li>
+      <li><b>结果公示</b>：村级公示，争议由第三方气象部门出具证明，7 个工作日内答复。</li>
+      <li><b>T+7 到账</b>：赔款直达农户账户，跳过查勘定损的等待。</li>
+    </ol>` : ''}
+    <div class="formula">
+      演示换算：偏离度 =（0℃ − 日最低气温）÷ 2.5℃；≤0℃ 且持续 ≥2 小时，或 ≤−2℃ 才触发。实际以保单条款与三方确认的阈值为准。
+    </div>
+    <div class="srcrow">${src('claimRule', '触发规则出处')}</div>
+  </section>`;
+}
+
+function moduleList() {
+  const e = state.entity;
+  const big = e !== 'small';
+  const mods = [
+    { id: 'main', name: '主险 · 低温霜冻', desc: '气象指数触发，三档赔付系数，T+7 到账', open: true, why: '所有主体可投保' },
+    { id: 'cost', name: '附加 · 物化成本托底', desc: '种苗、肥料、地膜、防冻材料与人工成本', open: true, why: '默认随主险投保' },
+    { id: 'facility', name: '设施财产', desc: '大棚、冷库、加工设备，按实际损失定损', open: big && (state.flags.facility || state.flags.labor), why: big ? (state.flags.facility || state.flags.labor ? '设施资产≥50万元或季节用工≥20人' : '需满足：设施资产≥50万元 或 季节用工≥20人') : '推荐配置及以上开放（合作社、家庭农场）' },
+    { id: 'employer', name: '雇主责任', desc: '用工事故的医疗与赔偿责任，保单限额内赔付', open: big && (state.flags.labor || state.flags.facility), why: big ? (state.flags.labor || state.flags.facility ? '季节用工≥20人（或设施资产≥50万元）' : '需满足：季节用工≥20人 或 设施资产≥50万元') : '推荐配置及以上开放' },
+    { id: 'coldchain', name: '冷链在途腐损', desc: '在途时间超基准20% 且 车厢温度曾超限，双条件触发', open: e === 'core' && state.flags.coldchain, why: e === 'core' ? (state.flags.coldchain ? '有冷链批次记录，双条件可读取' : '需有冷链批次记录（温控＋定位）') : '完整配置开放（村集体企业、核心企业供应链）' },
+    { id: 'brand', name: '食安与地理标志', desc: '食品安全责任＋地理标志侵权损失', open: e === 'core' && state.flags.brand, why: e === 'core' ? (state.flags.brand ? '有地标认证或区域公用品牌' : '需有地理标志认证或区域公用品牌') : '完整配置开放（村集体企业、核心企业供应链）' },
+    { id: 'price', name: '后端价格与收入', desc: '价格指数跌破目标价或收入低于保障水平，差额赔付', open: e === 'core' && state.flags.order, why: e === 'core' ? (state.flags.order ? '有订单合同，可用订单保底或价格指数' : '需有订单合同或连续3年产地价格指数') : '完整配置开放（村集体企业、核心企业供应链）' }
+  ];
+  return mods;
+}
+
+function viewModule() {
+  const mods = moduleList();
+  const openCount = mods.filter(m => m.open).length;
+  const seg = [['small', '分散小农户（统保）'], ['coop', '合作社 / 家庭农场'], ['core', '村集体企业 / 核心企业']]
+    .map(([k, v]) => `<button class="${state.entity === k ? 'on' : ''}" onclick="state.entity='${k}'; render()">${v}</button>`).join('');
+  const flagDefs = [['facility', '设施资产≥50万元'], ['labor', '季节用工≥20人'], ['coldchain', '有冷链批次记录'], ['brand', '地标认证/公用品牌'], ['order', '有订单合同']];
+  const checks = flagDefs.map(([k, v]) => `<label><input type="checkbox" ${state.flags[k] ? 'checked' : ''} onchange="state.flags['${k}']=this.checked; render()"><span>${v}</span></label>`).join('');
+
+  const cards = mods.map(m => `
+    <div class="mod ${m.open ? 'open' : 'off'}" onclick="openModule('${m.id}')">
+      <b>${m.name}</b>
+      <p>${m.desc}</p>
+      <span class="st">${m.open ? '● 已开放' : '○ 未开放'} · ${m.why}</span><br>
+      <span class="more">查看详情 ›</span>
+    </div>`).join('');
+
+  return `
+  <h2 class="sec">模块装配</h2>
+  <section class="card tight">
+    <p class="muted" style="margin-top:0">原则：不满足条件的模块不放进保单，宁可少卖一份，也不做无法履行的承诺。</p>
+    <div class="form-row">
+      <label class="lbl"><span>投保主体</span></label>
+      <div class="seg">${seg}</div>
+    </div>
+    <div class="form-row">
+      <label class="lbl"><span>主体具备的条件（可多选）</span></label>
+      <div class="checks">${checks}</div>
+    </div>
+    <div class="hint">当前可装配 <b>${openCount}</b> 项（共 ${mods.length} 项）。点任意模块卡片，可查看该模块的保障内容与触发条件。${src('moduleRule', '装配规则出处')}</div>
+    <div class="modules" id="modBox">${cards}</div>
+    <div class="pill-note">
+      三档配置：<b>最低配置</b>（主险）→ 分散小农户；<b>推荐配置</b>（主险＋物化成本托底＋设施财产＋雇主责任）→ 合作社、家庭农场；<b>完整配置</b>（再加冷链腐损、食安与地标、后端价格）→ 村集体企业、核心企业供应链。
+    </div>
+  </section>`;
+}
+
+function viewFinance() {
+  const insuredTotal = Math.min(state.insuredPerMu, RATE_CAP) * state.area;
+  const raw = insuredTotal * 0.6 + state.orderAmount * 0.4;
+  const cap = insuredTotal * 0.8;
+  const limit = Math.min(raw, cap);
+  const capped = raw > cap;
+  const interest = limit * 0.034;
+
+  return `
+  <h2 class="sec">保单融资</h2>
+  <section class="card tight">
+    <p class="muted" style="margin-top:0">保单缓释风险，订单锁定还款，监管账户闭环控制：农户或合作社凭全链条保单与核心企业收购订单申请无抵押贷款。</p>
+    <div class="row2">
+      <div class="form-row">
+        <label class="lbl"><span>保单保额（元）</span></label>
+        <input type="number" min="0" step="10000" value="${insuredTotal}" onchange="setInsuredFromTotal(this.value)">
+      </div>
+      <div class="form-row">
+        <label class="lbl"><span>订单金额（元）</span></label>
+        <input type="number" min="0" step="10000" value="${state.orderAmount}" onchange="state.orderAmount=Math.max(0,+this.value||0); render()">
+      </div>
+    </div>
+    <div class="hint">保额与“费率试算”页的面积、亩保额联动（当前 ${fmt(state.area)} 亩 × ${yuan(Math.min(state.insuredPerMu, RATE_CAP))}）。</div>
+
+    <div class="result" id="finBox">
+      <div class="row"><span class="muted">授信额度 = 保额×0.6 ＋ 订单×0.4（上限为保额 80%）</span></div>
+      <div class="big">${wan(limit)}</div>
+      <div class="kv">
+        <div><span>保额部分（×0.6）</span><span>${wan(insuredTotal * 0.6)}</span></div>
+        <div><span>订单部分（×0.4）</span><span>${wan(state.orderAmount * 0.4)}</span></div>
+        <div><span>测算额度</span><span>${wan(raw)}</span></div>
+        <div><span>上限（保额×0.8）</span><span>${wan(cap)}</span></div>
+        <div><span>年息（3.4%）</span><span>约 ${wan(interest)}</span></div>
+        <div><span>期限</span><span>随借随还</span></div>
+      </div>
+      ${capped ? '<p class="hint" style="margin-bottom:0">测算额度超过上限，按保额 80% 封顶。</p>' : ''}
+      <button class="mini-btn" type="button" onclick="openSummary()">🖨 生成方案摘要卡</button>
+    </div>
+    <div class="srcrow">${src('financeRule', '授信公式与利率出处')}</div>
+
+    <ol class="steps">
+      <li><b>提交材料</b>：保单、订单、确权资料、履约记录。</li>
+      <li><b>银行授信</b>：按公式核定额度，利率参照保单增信专属产品（明光“皖农贷”为 3.4% 优惠年利率）。</li>
+      <li><b>受托支付</b>：贷款直达农资或技术服务方，不经借款人账户。</li>
+      <li><b>回款监管</b>：销售回款进入监管账户，优先清偿本息。</li>
+      <li><b>剩余返还</b>：监管账户剩余部分返还经营主体。</li>
+    </ol>
+    <div class="hint">坏账分担参照“政银保担”模式：担保 80%、保险 10%、银行 10%；本项目另加一层风险补偿基金。</div>
+  </section>`;
+}
+
+function setInsuredFromTotal(v) {
+  const per = Math.min(RATE_CAP, Math.max(500, Math.round((+v || 0) / state.area / 10) * 10));
+  state.insuredPerMu = per;
+  render();
+}
+
+function viewLedger() {
+  const years = [
+    { y: '第1年', area: '5,000 亩', premium: 30.0, loss: 90, result: -2.4, chain: -2.4 },
+    { y: '第2年', area: '15,000 亩', premium: 90.0, loss: 130, result: -19.2, chain: -19.2 },
+    { y: '第3年', area: '30,000 亩', premium: 180.0, loss: 75, result: 12.6, chain: 35.6 }
+  ];
+  const rows = years.map(r => `
+    <tr>
+      <td>${r.y}</td><td>${r.area}</td><td>${r.premium.toFixed(1)}</td><td>${r.loss}%</td>
+      <td class="${r.result < 0 ? 'neg' : 'pos'}">${r.result > 0 ? '+' : ''}${r.result.toFixed(1)}</td>
+      <td class="${r.chain < 0 ? 'neg' : 'pos'}">${r.chain > 0 ? '+' : ''}${r.chain.toFixed(1)}</td>
+    </tr>`).join('');
+
+  /* 敏感性折线：赔付率 60–200% */
+  const pts = [[60, 78], [80, 98], [100, 118], [120, 122], [150, 128], [180, 134], [200, 138]];
+  const W = 420, H = 190, L = 42, R = 12, T = 14, B = 30;
+  const x = v => L + (v - 60) / (200 - 60) * (W - L - R);
+  const y = v => T + (1 - (v - 60) / (160)) * (H - T - B); // 60%–220%
+  const line = pts.map(([a, b], i) => `${i === 0 ? 'M' : 'L'}${x(a).toFixed(1)},${y(b).toFixed(1)}`).join(' ');
+  const dots = pts.map(([a, b]) => `<circle cx="${x(a).toFixed(1)}" cy="${y(b).toFixed(1)}" r="3" fill="#1f6f54"/>`).join('');
+  const yTicks = [60, 100, 140, 180, 220].map(v => `<line x1="${L}" y1="${y(v).toFixed(1)}" x2="${W - R}" y2="${y(v).toFixed(1)}" stroke="#e6ebe4"/><text x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" font-size="10" fill="#6b756b" text-anchor="end">${v}%</text>`).join('');
+  const xTicks = [60, 100, 140, 180, 200].map(v => `<text x="${x(v).toFixed(1)}" y="${H - 10}" font-size="10" fill="#6b756b" text-anchor="middle">${v}%</text>`).join('');
+
+  return `
+  <h2 class="sec">三年账</h2>
+  <section class="card tight">
+    <h3 class="sub">三年链级财务测算（基准情景）${src('ledger', '出处')}</h3>
+    <div id="ledgerBox">
+    <table class="plain">
+      <thead><tr><th>年度</th><th>承保面积</th><th>保费(万元)</th><th>赔付率</th><th>承保损益(万)</th><th>链级净收益(万)</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    </div>
+
+    <h3 class="sub" style="margin-top:14px">三年损益柱状图：承保损益 vs 链级净收益</h3>
+    ${ledgerBarsSVG()}
+    <div class="srcrow" style="justify-content:center; margin-top:2px"><span class="heattip"><span class="sw" style="background:#8fb3a4"></span>承保损益（万元）<span class="sw" style="background:#1f6f54"></span>链级净收益（万元）</span></div>
+    <p class="hint">主险三年合计亏损 9 万元；第 3 年链级转正由附加险、中间业务费与增值分润合计 23 万元驱动。硬前提：附加险渗透率 ≥30%、再保能把赔付率 100% 以上部分的 80% 分出。</p>
+
+    <h3 class="sub" style="margin-top:14px">赔付率敏感性：有再保 vs 无再保</h3>
+    <div class="chartwrap">
+      <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="赔付率与综合成本率折线图">
+        ${yTicks}
+        <line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="#b9c4ba"/>
+        <line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#b9c4ba"/>
+        <path d="${line}" fill="none" stroke="#1f6f54" stroke-width="2.5"/>
+        ${dots}
+        <line x1="${x(200)}" y1="${y(218)}" x2="${x(200)}" y2="${y(138)}" stroke="#b3452f" stroke-dasharray="4 3" stroke-width="1.4"/>
+        <circle cx="${x(200)}" cy="${y(218)}" r="4" fill="#b3452f"/>
+        <text x="${x(200) - 6}" y="${(y(218) + 4).toFixed(1)}" font-size="10.5" fill="#b3452f" text-anchor="end">无再保 218%</text>
+        <text x="${x(200) - 4}" y="${(y(138) - 8).toFixed(1)}" font-size="10.5" fill="#1f6f54" text-anchor="end">有再保 138%</text>
+        ${xTicks}
+      </svg>
+    </div>
+    <p class="hint">横轴：赔付率；纵轴：综合成本率。赔付率从 60% 升到 200%，有再保只从 78% 升到 138%；无再保会到 218%。所以再保是准入项，不是成本项。</p>
+  </section>`;
+}
+
+/* =========================================================
+   模块详情 / 作物档案 / 风险须知 弹层
+   ========================================================= */
+const MODULE_DETAIL = {
+  main: {
+    title: '主险 · 低温霜冻',
+    sub: '气象指数触发 · 不逐户勘查 · T+7 到账',
+    sections: [
+      ['保什么', ['低温霜冻造成生长中作物的减产损失。',
+        '保险金额＝物化成本×（1＋20%），上限 2,000 元/亩；A 县高山茶取 1,250 元/亩。',
+        '主险还可附加干旱、暴雨洪涝、冰雹（赔付上限 60% 保额）。']],
+      ['怎么触发', ['约定气象站日最低气温 ≤ 0℃ 且持续 2 小时以上，或日最低气温 ≤ −2℃。',
+        '触发后按实测值与阈值的偏离程度分档赔付，无需农户报案、不逐户查勘。']],
+      ['怎么赔', ['偏离度 0–30%（轻度）→ 赔付系数 40%；30–60%（中度）→ 60%；超过 60%（重度）→ 80%。',
+        '单次赔付不超过保额的 80%，全年累计不超过保额；赔款 T+7 到账。']],
+      ['还要知道', ['投保须如实告知标的与面积，按当地技术规程管理，并配合抽核与防灾减损。',
+        '管理不善、故意行为或重大过失不赔；病虫害暂不承保。',
+        '指数争议由第三方气象部门出具证明，7 个工作日内答复。']]
+    ]
+  },
+  cost: {
+    title: '附加 · 物化成本托底',
+    sub: '默认随主险投保 · 只保成本、不保预期收益',
+    sections: [
+      ['保什么', ['种苗、肥料、地膜、防冻材料、修剪及田间管理人工等物化投入，灾后按实际投入核定。',
+        '赔付上限为保额的 20%。']],
+      ['为什么这样设计', ['保额按物化成本确定，不保预期收益，是政策性种植险的常规做法，也是把费率压在农户可承受区间的关键。',
+        'A 县高山茶：物化成本×1.2＝1,250 元/亩。']]
+    ]
+  },
+  facility: {
+    title: '设施财产',
+    sub: '大棚、冷库、加工设备 · 按实际损失定损',
+    sections: [
+      ['保什么', ['大棚、冷库、加工设备等设施财产，按实际损失定损，赔付上限为实际损失。']],
+      ['什么时候开放', ['推荐配置及以上：合作社、家庭农场。', '开放条件：设施资产 ≥50 万元，或季节用工 ≥20 人。']],
+      ['为什么单独成模块', ['加工环节是设施与用工事故风险，与生产端的自然风险性质不同，费率基础与报备路径也不同，不混进主险。']]
+    ]
+  },
+  employer: {
+    title: '雇主责任',
+    sub: '用工事故的医疗与赔偿责任 · 保单限额内赔付',
+    sections: [
+      ['保什么', ['用工事故造成的医疗与赔偿责任，按用工事故责任认定，在保单限额内赔付。']],
+      ['什么时候开放', ['推荐配置及以上：合作社、家庭农场。', '开放条件：季节用工 ≥20 人（或设施资产 ≥50 万元）。']],
+      ['现实情况', ['山区雇主责任险尚在试点延伸；合作社季节性用工集中，这一块是最容易出纠纷的环节。']]
+    ]
+  },
+  coldchain: {
+    title: '冷链在途腐损',
+    sub: '把“设备没坏、货却坏了”纳入保障',
+    sections: [
+      ['保什么', ['运输批次货值，按批次价值赔付，不做逐件核损。']],
+      ['老险种的缺口', ['传统冷藏险的保障边界是设备停机。山区鲜品更常见的是道路塌方、车辆故障导致在途时间延长，设备正常运转但货物腐损——多数条款把它列为除外责任。']],
+      ['双条件触发', ['① 在途时间超过品类基准 20%（叶菜 24 小时、菌类 36 小时、水果 72 小时）；',
+        '② 车厢温度曾超出品类允许区间。',
+        '两个条件同时满足才赔，赔付系数随偏离度线性升至 100%。数据取自温控与定位设备；双条件用于防止故意慢行骗赔。']],
+      ['什么时候开放', ['完整配置：村集体企业、核心企业供应链；须有冷链批次记录。']]
+    ]
+  },
+  brand: {
+    title: '食安与地理标志',
+    sub: '食品安全责任 ＋ 地理标志侵权损失',
+    sections: [
+      ['保什么', ['食品安全责任险：按责任认定赔付第三方人身财产损失。',
+        '地理标志侵权损失险：按侵权事实赔付维权支出与损失。',
+        '两项均在保单限额内赔付。']],
+      ['什么时候开放', ['完整配置：村集体企业、核心企业供应链；只对有地理标志认证或区域公用品牌的品类开放。']],
+      ['参考案例', ['阜阳颍泉草莓的“四维保障”把设施大棚、雇主责任、物流与地理标志侵权放进一个组合，首批保费 17,728 元、保额 75.27 万元。']]
+    ]
+  },
+  price: {
+    title: '后端价格与收入',
+    sub: '价格指数跌破目标价或收入低于保障水平 → 差额赔付',
+    sections: [
+      ['保什么', ['后端销售的价格与收入风险，差额赔付，赔付上限 60% 保额。']],
+      ['按品类分两条路', ['有期货品种：以收入保险为主险，期货对冲放在再保层；',
+        '没有期货品种的高山蔬菜、道地药材、小众水果：气象指数＋产地价格指数两个指数分别触发。']],
+      ['产地价格指数可用的三个条件', ['采样点不少于 20 个；连续发布 3 年以上；发布主体为县级农业部门或经备案的产业协会。',
+        '三条不满足就不做价格模块，改用订单保底收购替代。']],
+      ['什么时候开放', ['完整配置：村集体企业、核心企业供应链；有订单合同或可用价格指数。',
+        '期货工具只对合作社与规模化主体开放，小农户通过合作社间接获得保障。']]
+    ]
+  }
+};
+
+/* 作物档案：首批纳入 茶叶 / 高山蔬菜 / 道地药材；其余为策划书中的案例作物 */
+const CROPS = {
+  '茶叶': {
+    tag: '首批纳入', cls: '', aliases: ['茶', '高山茶', '毛峰', '绿茶', '红茶'],
+    intro: '首批纳入的三类特色作物之一。A 县高山茶（600—700 米带、3 月 16—30 日）是策划书 4.3 节的完整演算示例。',
+    point: '茶叶霜冻敏感期集中在 3 月上旬至 4 月中旬，海拔每升高 100 米纯费率接近翻倍，是双维定价最典型的品类。',
+    modules: ['附加 · 物化成本托底（默认）', '设施财产 / 雇主责任（设施≥50 万元或季节用工≥20 人）', '食安与地理标志（有地标认证时）', '后端价格（有连续 3 年价格指数或订单时）'],
+    risk: '霜冻责任段为 3 月 1 日—4 月 20 日，其余时段只保物化成本；600—700 米带 p=21.4%、L=15% 为示例值，需用本地气象序列回填。'
+  },
+  '高山蔬菜': {
+    tag: '首批纳入', cls: '', aliases: ['蔬菜', '叶菜', '高山菜'],
+    intro: '首批纳入的三类特色作物之一。山区蔬菜地块碎、小气候多，储运端腐损是目前最大的保障真空。',
+    point: '冷链在途腐损模块最适合蔬菜：叶菜保鲜基准 24 小时、菌类 36 小时，超基准 20% 且温度曾超限即触发。',
+    modules: ['附加 · 物化成本托底（默认）', '冷链在途腐损（需有冷链批次记录）', '设施财产 / 雇主责任', '后端价格（产地价格指数或订单保底）'],
+    risk: '冷链模块仅对装配附加险的合作批次采集在途温度，不向全部小农铺设终端。'
+  },
+  '道地药材': {
+    tag: '首批纳入', cls: '', aliases: ['药材', '中药材', '草药'],
+    intro: '首批纳入的三类特色作物之一。产区地理标志与区域公用品牌集中，品牌溢价高、侵权冲击也大。',
+    point: '质量与品牌模块适配：有地理标志认证或区域公用品牌的品类，可加食安责任与地理标志侵权损失。',
+    modules: ['附加 · 物化成本托底（默认）', '食安与地理标志（有地标认证时）', '后端价格（连续 3 年产地价格指数或订单保底）', '设施财产 / 雇主责任'],
+    risk: '产地价格指数须满足采样点≥20 个、连续发布≥3 年、发布主体合规三条，不满足则改用订单保底收购。'
+  },
+  '草莓': {
+    tag: '案例参考', cls: 'amber', aliases: ['长丰草莓', '颍泉草莓'],
+    intro: '策划书中的实践案例，不在首批承保清单内。阜阳颍泉“四维保障”把设施大棚、雇主责任、物流与地理标志侵权放进一个组合；长丰草莓保险覆盖率达 65% 以上后，优质果率提升 25%。',
+    point: '设施农业＋鲜果冷链，最适合按完整配置演示：设施财产、雇主责任、冷链、地理标志四项全开。',
+    modules: ['设施财产', '雇主责任', '冷链在途腐损', '食安与地理标志', '附加 · 物化成本托底'],
+    risk: '草莓为示例案例：首批保费 17,728 元、保额 75.27 万元来自公开实践，不能直接套用于其他产区。'
+  },
+  '花椒': {
+    tag: '案例参考', cls: 'amber', aliases: [],
+    intro: '策划书用花椒说明“价格风险悬空”：山区品类没有期货合约，现有“保险＋期货”工具用不上，花椒价格三年下跌 45.8%。',
+    point: '花椒的价格风险不在主险范围，只能走后端价格模块；若产地价格指数不满足三条，就用订单保底收购替代。',
+    modules: ['后端价格（价格指数或订单保底，需满足条件）', '附加 · 物化成本托底（默认）', '主险 · 低温霜冻（按产区海拔与时段试算）'],
+    risk: '价格下跌损失不属于主险责任，未装配后端模块时不予赔付。'
+  },
+  '甜叶菊': {
+    tag: '案例参考', cls: 'amber', aliases: ['艾草', '明光'],
+    intro: '策划书引用明光实践：围绕甜叶菊、艾草，把种植险、雇主责任险与产销对接串起来，财政资金从补保费转向撬结构。',
+    point: '这类作物适合“种植险＋雇主责任险＋订单”的组合装配，属于完整配置的雏形。',
+    modules: ['主险 · 低温霜冻', '雇主责任', '后端价格（订单保底）', '附加 · 物化成本托底（默认）'],
+    risk: '明光为地方实践，非本产品试点；费率需按当地气象与灾损数据回填后重新测算。'
+  }
+};
+
+function findCrop(q) {
+  q = (q || '').trim();
+  if (!q) return { key: '', crop: null };
+  const keys = Object.keys(CROPS);
+  for (const k of keys) if (q === k || q.includes(k) || k.includes(q)) return { key: k, crop: CROPS[k] };
+  for (const k of keys) for (const a of (CROPS[k].aliases || [])) if (q === a || q.includes(a) || a.includes(q)) return { key: k, crop: CROPS[k] };
+  return { key: q, crop: null };
+}
+
+function doSearch() {
+  const el = document.getElementById('cropInput');
+  searchCrop(el ? el.value : '');
+}
+
+function searchCrop(q) {
+  state.q = q;
+  const r = findCrop(q);
+  render();
+  openCrop(r.key, r.crop);
+}
+
+function closeModal() {
+  state.modal = null;
+  document.getElementById('modalRoot').innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+function openModal(html) {
+  state.modal = true;
+  document.getElementById('modalRoot').innerHTML =
+    `<div class="modal-mask" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`;
+  document.body.style.overflow = 'hidden';
+}
+
+function modalHead(title, sub, extra) {
+  return `<div class="modal-head"><div><h3>${title}</h3><p>${sub || ''}</p>${extra || ''}</div>
+    <button class="modal-close" type="button" onclick="closeModal()" aria-label="关闭">✕</button></div>`;
+}
+
+function openModule(id) {
+  const d = MODULE_DETAIL[id];
+  if (!d) return;
+  const body = d.sections.map(([h, items]) =>
+    `<h4>${h}</h4><ul>${items.map(t => `<li>${t}</li>`).join('')}</ul>`).join('');
+  openModal(modalHead(d.title, d.sub) + `<div class="modal-body">${body}
+    <div class="riskbox" style="margin-top:14px"><b>提示：</b>以上为策划书条款要点，具体以监管报备条款为准。完整除外责任与免责说明见首页“风险须知”。</div>
+    </div>`);
+}
+
+function rateTableHTML() {
+  // 3 月 16—30 日：各海拔带纯费率、毛费率、亩保费（按 1,250 元/亩）
+  const rows = ALT.map((name, i) => {
+    const p = PURE[i][1], g = grossRate(p), mu = 1250 * g / 100;
+    const anchor = (i === ANCHOR.alt) ? ' style="background:#f3f8f5;font-weight:700;"' : '';
+    return `<tr${anchor}><td>${name}</td><td>${p.toFixed(2)}%</td><td>${g.toFixed(2)}%</td><td>${mu.toFixed(1)} 元</td><td>${(mu * 0.3).toFixed(1)} 元</td></tr>`;
+  }).join('');
+  return `<table class="plain iscroll">
+    <thead><tr><th>海拔带</th><th>纯费率</th><th>毛费率</th><th>亩保费</th><th>亩自缴</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>
+  <p class="hint">口径：3 月 16—30 日、k=1.00、亩保额 1,250 元；绿底行为策划书演算示例（600—700 米）。调整海拔与时段请在“费率试算”页操作。</p>`;
+}
+
+function openCrop(key, crop) {
+  if (!crop) {
+    openModal(modalHead('未收录的作物：' + (key || '（空）'), '暂不在首批承保清单与案例库中') +
+      `<div class="modal-body">
+        <h4>目前首批纳入的三类</h4>
+        <p>茶叶、高山蔬菜、道地药材；另有草莓、花椒、甜叶菊/艾草的案例参考。</p>
+        <h4>能不能承保，先看三个硬条件</h4>
+        <ul>
+          <li><b>地块确权</b>：完成确权登记，单地块连片不低于 5 亩，投保单元不低于 50 亩。</li>
+          <li><b>有数据源</b>：气象站距地块不超过 10 公里，或区域内有自动气象站、可用遥感反演补齐。</li>
+          <li><b>在目录内</b>：纳入省级地方特色农产品保险目录可按政策性险种报备（财政补 70%）；未纳入则按商业性农险备案。</li>
+        </ul>
+        <h4>通用费率参考</h4>
+        ${rateTableHTML()}
+        <div class="riskbox" style="margin-top:10px"><b>提示：</b>未列入清单的作物需先核实数据源与目录资格，本页不构成承保承诺。</div>
+      </div>`);
+    return;
+  }
+  const mods = crop.modules.map(m => `<li>${m}</li>`).join('');
+  const body = `
+    <h4>品种要点</h4>
+    <p>${crop.intro}</p>
+    <p class="muted">${crop.point}</p>
+    <h4>费率速览（按海拔带）</h4>
+    ${rateTableHTML()}
+    <h4>理赔规则（主险 · 低温霜冻）</h4>
+    <ul>
+      <li><b>触发</b>：约定气象站日最低气温 ≤0℃ 且持续 2 小时以上，或 ≤−2℃。</li>
+      <li><b>分档</b>：偏离度 0–30% → 40%；30–60% → 60%；超过 60% → 80%。</li>
+      <li><b>封顶</b>：单次不超过保额 80%，全年累计不超保额；赔款 T+7 到账。</li>
+    </ul>
+    <h4>可装配的保障</h4>
+    <ul>${mods}</ul>
+    <div class="riskbox" style="margin-top:12px"><b>风险提示：</b>${crop.risk}</div>
+    <p class="hint">想看不同海拔、时段的实时结果，请到“费率试算”；想看触发与赔付计算，请到“理赔模拟”。</p>
+  `;
+  openModal(modalHead('作物档案 · ' + key,
+    (crop.tag === '首批纳入' ? '首批承保清单' : '策划书案例参考（非首批）'),
+    '') + `<div class="modal-body"><span class="tag ${crop.cls || ''}" style="margin-bottom:4px;display:inline-block">${crop.tag}</span>${body}</div>`);
+}
+
+function openRisk() {
+  openModal(modalHead('风险须知', '使用本演示前请先阅读') +
+  `<div class="modal-body">
+    <div class="riskbox" style="margin-bottom:12px"><b>演示声明：</b>本页面为“一链一险”三创赛答辩演示，所用费率为示例参数，不构成保险合同、保险条款或投资建议；一切以监管报备的条款与费率、以及三方确认的阈值为准。</div>
+    <h4>1. 基差风险</h4>
+    <ul><li>本产品是气象指数保险：<b>赔付只看约定气象站的实测数据</b>，与地块实际损失可能不一致，可能出现“触发了但没受损”或“受损了但没触发”。</li>
+      <li>控制手段：双阈值、阈值由县级气象/农业/保险三方年度联正确认、保单载明气象站编号、争议由第三方气象部门出证明。</li></ul>
+    <h4>2. 触发与不赔</h4>
+    <ul><li>只有日最低气温 ≤0℃ 且持续 2 小时以上，或 ≤−2℃ 才触发；<b>低于阈值不赔</b>。</li>
+      <li>单次赔付不超过保额 80%，全年累计不超过保额。</li></ul>
+    <h4>3. 除外责任</h4>
+    <ul><li>管理不善或违反当地技术规程造成的损失；</li>
+      <li>投保人故意行为或重大过失；战争、核辐射、行政征用；</li>
+      <li>价格下跌损失（由后端模块承担）、加工与流通环节损失（由附加模块承担）；</li>
+      <li><b>病虫害暂不承保</b>（缺少连续监测数据，且易诱发道德风险）。</li></ul>
+    <h4>4. 数据与参数</h4>
+    <ul><li>p=21.4%、L=15% 为示例值，须用本地气象站 2011—2024 年序列与灾损记录回填后替换；</li>
+      <li>费率矩阵中除 600—700 米 / 3 月 16—30 日（3.21%）与 400—500 米对比档（1.40%）外，其余格为按规律生成的示例值；</li>
+      <li>回测完成前，费率测算仅作演示，不构成报备依据。</li></ul>
+    <h4>5. 政策与经营风险</h4>
+    <ul><li>财政补贴 70% 依赖地方政策与预算，补贴退坡需按实际比例重定价；</li>
+      <li>再保需在扩面前取得意向与报价，不成立则缩面或暂停；</li>
+      <li>单县单品类测算，规模经济最脆弱，约 3 万亩才实现链级转正；</li>
+      <li>巨灾债券的乘数效应沿用课题测算，未做市场化验证。</li></ul>
+    <h4>6. 保单增信融资</h4>
+    <ul><li>授信额度＝保额×0.6＋订单×0.4，上限为保额 80%；贷款由银行独立审批，不保证获批；</li>
+      <li>3.4% 为明光“皖农贷”公开参考利率，不代表本产品可获得的利率。</li></ul>
+    <div class="riskbox" style="margin-top:12px"><b>一句话：</b>指数险赔的是“天气”，不是“收成”；买之前先确认气象站离你的地有多远、阈值写没写进保单。</div>
+  </div>`);
+}
+
+/* =========================================================
+   参数出处（口径溯源）
+   ========================================================= */
+const SOURCES = {
+  kpi: { title: '首页四个数字的口径', items: [
+    ['8.7% · 特色农险平均覆盖率', '2024 年特色农产品保险保费 233.21 亿元、在农险保费中占比 8.7%；按公开口径，特色农险平均覆盖率约 8.7%、保障深度 0.64%，与主粮作物（覆盖率超过 70%）不在一个量级。出处：策划书 1.1 节；PPT“规模与结构”。'],
+    ['4.6× · 同县纯费率最大差距', '公开研究显示，同一县域内纯费率可从 1.4% 升到 6.4%，相差 4.6 倍。出处：策划书 1.1 节、4.1 节。'],
+    ['4.8% · A 县高山茶毛费率（示例）', '600—700 米带、3 月 16—30 日：P=3.21%，G = 3.21%×(1+15%)÷(1−18%−5%) = 4.79% ≈ 4.8%。出处：策划书 4.2—4.3 节。'],
+    ['T+7 · 指数触发后到账', '触发后七个工作日内到账，不逐户查勘。出处：策划书 2.3 节、2.5 节条款草案要点；PPT“T+7 到账”。']
+  ]},
+  homeKv: { title: '首页“三个关键数字”的出处', items: [
+    ['首年试点：5,000 亩 · 保额 625 万元 · 保费 30 万元', '按 600—700 米带、亩保额 1,250 元、亩保费约 60 元测算：5,000 亩×1,250 元＝625 万元保额；5,000 亩×60 元＝30 万元保费。出处：策划书 4.3 节、8.1 节。'],
+    ['农户负担：财政补 70%，自缴 18 元/亩', '亩保费 59.9 元，财政补贴 70% 后农户自缴 30%，约 18 元/亩。出处：策划书 2.4 节、4.3 节。'],
+    ['三年测算：第 1 年 −2.4 万 → 第 3 年 +35.6 万，累计 14 万元', '第 1 年 −2.4 万、第 2 年 −19.2 万、第 3 年 +35.6 万，三年累计 −2.4−19.2+35.6＝14.0 万元。出处：策划书 8.1 节。'],
+    ['再保边界：赔付率 60%→200%，综合成本率 78%→138%', '有再保时综合成本率仅从 78% 升到 138%；若无再保，赔付率 200% 时会到 218%。出处：策划书 8.2 节、7.1 节。']
+  ]},
+  rateMatrix: { title: '6×4 费率矩阵的来历', items: [
+    ['演算示例格（600—700 米 / 3 月 16—30 日）', 'p=21.4%、L=15%、k=1.00 → P = p×L×k = 3.21%。出处：策划书 4.3 节“演算示例：A 县高山茶霜冻指数险”。'],
+    ['对比档（400—500 米 / 3 月 16—30 日）', 'P=1.40%，对应公开研究中同县纯费率区间下限 1.4%。出处：策划书 1.1 节、4.1 节。'],
+    ['其余格子', '按“海拔每升高 100 米接近翻倍、保障期每后移半个月回落一半以上”的空间分异规律生成的示例值，待本地气象站 2011—2024 年序列与灾损记录回填后替换。出处：策划书 4.1 节、4.4 节。']
+  ]},
+  rateFormula: { title: '毛费率公式与三个参数', items: [
+    ['纯费率 P = p × L × k', 'p 为基准纯费率、L 为长期损失率、k 为地形修正系数（0.9—1.1，按坡向、坡位与防风林等局地因素修正）。出处：策划书 4.2 节。'],
+    ['毛费率 G = P × (1+s) ÷ (1−e−m)', 's=15% 安全附加、e=18% 费用率、m=5% 利润率。出处：策划书 4.2 节。'],
+    ['财政补贴 70%、农户自缴 30%', '政策性险种补贴口径；补贴依赖地方政策与预算，退坡需按实际比例重定价。出处：策划书 2.4 节、7.2 节。']
+  ]},
+  claimRule: { title: '触发条件与三档赔付系数', items: [
+    ['触发', '保单约定气象站日最低气温 ≤ 0℃ 且持续 2 小时以上，或 ≤ −2℃。触发阈值即起赔点，阈值以下不赔。出处：策划书 2.3 节。'],
+    ['分档', '偏离度 0—30% 为轻度 → 赔付系数 40%；30%—60% 为中度 → 60%；超过 60% 为重度 → 80%。单次事故赔付不超过保额的 80%，全年累计不超过保额。出处：策划书 2.3 节、2.4 节。'],
+    ['演示换算', '偏离度 =（0℃ − 日最低气温）÷ 2.5℃（2.5℃ 记为 100%），为交互演示设定的换算，实际以保单条款与三方确认的阈值为准。出处：演示设定，参照策划书 2.3 节。']
+  ]},
+  moduleRule: { title: '模块装配规则', items: [
+    ['三档配置', '最低配置（主险）→ 分散小农户；推荐配置（主险＋物化成本托底＋设施财产＋雇主责任）→ 合作社、家庭农场；完整配置（再加冷链腐损、食安与地标、后端价格）→ 村集体企业、核心企业供应链。出处：策划书 3.4 节。'],
+    ['开放条件', '设施财产 / 雇主责任：设施资产≥50 万元或季节用工≥20 人；冷链在途腐损：需批次温控与定位记录；食安与地理标志：需地理标志认证或区域公用品牌；后端价格与收入：需订单合同或连续 3 年产地价格指数。出处：策划书 3.1—3.4 节。']
+  ]},
+  financeRule: { title: '授信公式与利率参考', items: [
+    ['授信额度 = 保额×0.6 + 订单×0.4，上限保额 80%', '折扣系数 0.6 与预付比例 0.4 按品类和订单履约记录调整；贷款由银行独立审批，不保证获批。出处：策划书 5.2 节。'],
+    ['年息 3.4%', '明光“皖农贷”公开优惠年利率（随借随还、无还本续贷），作为参考，不代表本产品可获得的利率。出处：策划书 5.2 节。'],
+    ['坏账分担', '参照上海“政银保担”模式：担保 80%、保险 10%、银行 10%；本项目另加一层风险补偿基金。出处：策划书 5.1—5.2 节。']
+  ]},
+  ledger: { title: '三年测算与敏感性', items: [
+    ['三年链级测算', '第 1—3 年承保面积 5,000 / 15,000 / 30,000 亩，保费 30 / 90 / 180 万元，赔付率 90% / 130% / 75%，承保损益 −2.4 / −19.2 / +12.6 万元，链级净收益 −2.4 / −19.2 / +35.6 万元。出处：策划书 8.1 节。'],
+    ['赔付率敏感性', '赔付率 60%→200% 时，有再保的综合成本率 78%→138%，无再保到 218%；再保把 100% 以上部分的 80% 分出。出处：策划书 8.2 节、7.1 节。'],
+    ['主险合计与转正来源', '主险三年合计亏损 9 万元；第 3 年链级转正由附加险、中间业务费与增值分润合计 23 万元驱动。硬前提：附加险渗透率 ≥30%、再保成立。出处：策划书 8.1 节、8.2 节。']
+  ]}
+};
+
+function openSource(key) {
+  const s = SOURCES[key];
+  if (!s) return;
+  openModal(modalHead(s.title, '口径与出处 · 点空白或 ✕ 关闭') +
+    `<div class="modal-body">${s.items.map(([k, v]) => `<h4>${k}</h4><p>${v}</p>`).join('')}
+      <div class="riskbox" style="margin:12px 0 0"><b>提示：</b>标注“示例”的数值为演示值，报备前须用本地气象与灾损数据回填；其余数字均可在策划书对应章节找到原文。</div>
+    </div>`);
+}
+
+function src(key, label) {
+  return `<button class="srcbtn" type="button" onclick="openSource('${key}')" title="查看口径与出处">ⓘ ${label || '出处'}</button>`;
+}
+
+/* =========================================================
+   内联 SVG 图表（保持离线单文件）
+   ========================================================= */
+function heatmapSVG() {
+  const W = 460, H = 252, L = 86, T = 30, R = 14, B = 18;
+  const cw = (W - L - R) / 4, ch = (H - T - B) / 6;
+  const min = 0.30, max = 6.40;
+  const color = v => {
+    const t = Math.pow((v - min) / (max - min), 0.8);
+    const a = [238, 244, 240], b = [23, 79, 60];
+    return `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)},${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(a[2] + (b[2] - a[2]) * t)})`;
+  };
+  const colShort = ['3/1–15', '3/16–30', '3/31–4/15', '4/16–30'];
+  const rowShort = ['400–500', '500–600', '600–700', '700–800', '800–900', '900–1000'];
+  let cols = '', rows = '', cells = '';
+  for (let j = 0; j < 4; j++) {
+    cols += `<text x="${(L + j * cw + cw / 2).toFixed(1)}" y="${T - 9}" font-size="10.5" fill="#46574f" text-anchor="middle">${colShort[j]}</text>`;
+  }
+  for (let i = 0; i < 6; i++) {
+    rows += `<text x="${L - 8}" y="${(T + i * ch + ch / 2 + 4).toFixed(1)}" font-size="10.5" fill="#46574f" text-anchor="end">${rowShort[i]}</text>`;
+    for (let j = 0; j < 4; j++) {
+      const v = PURE[i][j];
+      const sel = (i === state.alt && j === state.period);
+      const anc = (i === ANCHOR.alt && j === ANCHOR.period);
+      const stroke = sel ? '#e9a13b' : (anc ? '#c9772a' : 'rgba(255,255,255,.55)');
+      const sw = sel ? 3 : (anc ? 1.8 : 1);
+      const dash = (!sel && anc) ? ' stroke-dasharray="4 3"' : '';
+      const fill = color(v);
+      const tc = ((v - min) / (max - min) > 0.45) ? '#ffffff' : '#15332b';
+      cells += `<rect x="${(L + j * cw + 2).toFixed(1)}" y="${(T + i * ch + 2).toFixed(1)}" width="${(cw - 4).toFixed(1)}" height="${(ch - 4).toFixed(1)}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash} onclick="pickCell(${i},${j})"><title>${ALT[i]} · ${PERIOD[j]}：纯费率 ${v.toFixed(2)}%</title></rect>`;
+      cells += `<text x="${(L + j * cw + cw / 2).toFixed(1)}" y="${(T + i * ch + ch / 2 + 4).toFixed(1)}" font-size="10.5" font-weight="${sel ? 700 : 500}" fill="${tc}" text-anchor="middle" pointer-events="none">${v.toFixed(2)}</text>`;
+    }
+  }
+  return `<div class="heatwrap"><svg class="heat" viewBox="0 0 ${W} ${H}" role="img" aria-label="海拔带与时段费率热力图">
+    <text x="${L - 8}" y="${T - 9}" font-size="10" fill="#8a958c" text-anchor="end">海拔＼时段</text>
+    ${cols}${rows}${cells}
+  </svg></div>`;
+}
+
+function ledgerBarsSVG() {
+  const W = 460, H = 232, L = 46, R = 14, T = 20, B = 32;
+  const minV = -24, maxV = 42;
+  const y = v => T + (1 - (v - minV) / (maxV - minV)) * (H - T - B);
+  const data = [
+    { y: '第1年', a: -2.4, b: -2.4 },
+    { y: '第2年', a: -19.2, b: -19.2 },
+    { y: '第3年', a: 12.6, b: 35.6 }
+  ];
+  const gw = (W - L - R) / 3, bw = 30, gap = 6;
+  let grid = '';
+  [-20, 0, 20, 40].forEach(v => {
+    const yy = y(v).toFixed(1);
+    grid += `<line x1="${L}" y1="${yy}" x2="${W - R}" y2="${yy}" stroke="${v === 0 ? '#8fa39a' : '#e6ebe4'}" stroke-width="${v === 0 ? 1.4 : 1}"/>`;
+    grid += `<text x="${L - 6}" y="${(+yy + 4).toFixed(1)}" font-size="10" fill="#6b756b" text-anchor="end">${v}</text>`;
+  });
+  let bars = '';
+  data.forEach((d, i) => {
+    const cx = L + gw * (i + 0.5);
+    [[d.a, '#8fb3a4', cx - bw - gap / 2], [d.b, '#1f6f54', cx + gap / 2]].forEach(([v, c, x]) => {
+      const yv = y(v), y0 = y(0);
+      const top = Math.min(yv, y0), h = Math.max(1.5, Math.abs(yv - y0));
+      bars += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="3" fill="${c}"/>`;
+      const ty = v >= 0 ? yv - 5 : yv + 13;
+      bars += `<text x="${(x + bw / 2).toFixed(1)}" y="${ty.toFixed(1)}" font-size="10.5" font-weight="700" fill="${v >= 0 ? '#174f3c' : '#8a4d12'}" text-anchor="middle">${v > 0 ? '+' : ''}${v}</text>`;
+    });
+    bars += `<text x="${cx.toFixed(1)}" y="${H - 10}" font-size="11" fill="#46574f" text-anchor="middle">${d.y}</text>`;
+  });
+  return `<svg class="barsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="三年承保损益与链级净收益柱状图">
+    ${grid}${bars}
+    <text x="${W - R}" y="${T - 4}" font-size="10" fill="#8a958c" text-anchor="end">单位：万元</text>
+  </svg>`;
+}
+
+/* =========================================================
+   演示工具：提示条 / 重置 / 快捷键 / 帮助 / 摘要卡
+   ========================================================= */
+let toastTimer = null;
+function toast(msg) {
+  let el = document.getElementById('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg;
+  el.style.opacity = '1';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 1800);
+}
+
+const DEFAULT_FLAGS = { facility: false, labor: false, coldchain: false, brand: false, order: true };
+function resetState() {
+  Object.assign(state, {
+    alt: 2, period: 1, k: 1.00, area: 5000, insuredPerMu: 1250,
+    temp: -1.2, hours: 3, entity: 'coop', flags: Object.assign({}, DEFAULT_FLAGS),
+    orderAmount: 300000, q: ''
+  });
+}
+function resetDemo() {
+  closeModal();
+  resetState();
+  render();
+  toast('已重置为初始演示数据');
+}
+
+function openTools() {
+  openModal(modalHead('演示工具', '导览 · 摘要卡 · 重置 · 快捷键') + `<div class="modal-body">
+    <div class="tool-list">
+      <button class="tool-btn" type="button" onclick="closeModal(); startTour()"><span class="ic">▶</span><span><b>一键导览（8 步 · 约 3 分钟）</b><em>自动走完：搜作物 → 费率试算 → 理赔模拟 → 模块装配 → 冷链详情 → 保单融资 → 三年账；底部有讲解词，←/→ 翻步，随时可退出</em></span></button>
+      <button class="tool-btn" type="button" onclick="closeModal(); openSummary()"><span class="ic">🖨</span><span><b>生成投保方案摘要卡</b><em>把当前参数算成一页 A4，可打印或另存为 PDF 给评委</em></span></button>
+      <button class="tool-btn" type="button" onclick="resetDemo()"><span class="ic">↺</span><span><b>重置演示数据</b><em>把所有滑块、勾选、主体恢复为初始值（快捷键 R）</em></span></button>
+      <button class="tool-btn" type="button" onclick="closeModal(); openHelp()"><span class="ic">⌨</span><span><b>快捷键与演示前检查</b><em>1–6 切页 · T 导览 · P 摘要 · R 重置 · ? 帮助</em></span></button>
+      <button class="tool-btn" type="button" onclick="closeModal(); openRisk()"><span class="ic">⚠</span><span><b>风险须知</b><em>基差风险、除外责任、数据口径与免责声明</em></span></button>
+    </div>
+    <div class="hint" style="margin-bottom:0">所有数据只保存在本页内存中，不联网、不上传；刷新页面即恢复初始演示状态。</div>
+  </div>`);
+}
+
+function openHelp() {
+  openModal(modalHead('快捷键与演示前检查', '答辩前 60 秒过一遍') + `<div class="modal-body">
+    <h4>键盘快捷键</h4>
+    <ul>
+      <li><span class="kbd">1</span>–<span class="kbd">6</span> 切换六个页面：首页 / 费率试算 / 理赔模拟 / 模块装配 / 保单融资 / 三年账</li>
+      <li><span class="kbd">T</span> 开始一键导览；导览中 <span class="kbd">←</span> <span class="kbd">→</span> 翻步，<span class="kbd">Esc</span> 退出</li>
+      <li><span class="kbd">P</span> 生成投保方案摘要卡（可打印 / 另存为 PDF）</li>
+      <li><span class="kbd">R</span> 重置演示数据　<span class="kbd">?</span> 打开本页　<span class="kbd">Esc</span> 关闭弹层</li>
+    </ul>
+    <h4>演示前检查</h4>
+    <ul>
+      <li>用 Chrome / Edge 打开本文件，断网也能用（单文件、无外部依赖）。</li>
+      <li>投影是 4:3 或 16:9 都可以：页面最大宽度 860px 自动居中；字号偏小可按 <span class="kbd">Ctrl</span>+<span class="kbd">+</span> 放大、<span class="kbd">Ctrl</span>+<span class="kbd">-</span> 缩小。</li>
+      <li>演示前按 <span class="kbd">R</span> 回到初始状态；听到质疑数字时，点数字旁的“ⓘ 出处”直接出示原文口径。</li>
+      <li>想让评委带走结果：按 <span class="kbd">P</span>，打印窗口里选“另存为 PDF”。</li>
+    </ul>
+    <div class="hint" style="margin-bottom:0">本页为三创赛答辩演示版，示例参数与免责说明见“风险须知”。</div>
+  </div>`);
+}
+
+/* 投保方案摘要卡（可打印） */
+function summaryHTML() {
+  const r = rateResult(), c = claimResult();
+  const mods = moduleList().filter(m => m.open);
+  const insuredTotal = r.insuredTotal;
+  const raw = insuredTotal * 0.6 + state.orderAmount * 0.4;
+  const cap = insuredTotal * 0.8;
+  const limit = Math.min(raw, cap);
+  const entName = ({ small: '分散小农户（统保）', coop: '合作社 / 家庭农场', core: '村集体企业 / 核心企业' })[state.entity] || state.entity;
+  const d = new Date();
+  const dateStr = `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`;
+  return `<div class="sum-card">
+    <h3>一链一险 · 投保方案摘要</h3>
+    <div class="sum-meta">山区特色作物气象指数种植保险（演示版） · 生成日期：${dateStr}</div>
+    <h4>一、基本参数</h4>
+    <table>
+      <tr><th>海拔带 · 保障时段 · 地形修正</th><td>${ALT[state.alt]} · ${PERIOD[state.period]} · k=${state.k.toFixed(2)}</td></tr>
+      <tr><th>承保面积 · 亩保额</th><td>${fmt(state.area)} 亩 · ${yuan(r.insured)}/亩</td></tr>
+      <tr><th>投保主体</th><td>${entName}</td></tr>
+    </table>
+    <h4>二、费率与保费</h4>
+    <table>
+      <tr><th>纯费率 P · 毛费率 G</th><td>${pct(r.p)} · ${pct(r.g)}</td></tr>
+      <tr><th>亩保费 · 亩自缴</th><td>${yuan(r.perMu)} · ${yuan(r.selfPerMu)}</td></tr>
+      <tr><th>总保额 · 总保费</th><td>${wan(r.insuredTotal)} · ${wan(r.total)}</td></tr>
+      <tr><th>财政补贴（70%）· 农户自缴（30%）</th><td>${wan(r.subsidy)} · ${wan(r.self)}</td></tr>
+    </table>
+    <h4>三、理赔情景（当前模拟参数）</h4>
+    <table>
+      <tr><th>日最低气温 · 低于 0℃ 持续时间</th><td>${state.temp.toFixed(1)} ℃ · ${state.hours} 小时</td></tr>
+      <tr><th>判定结果</th><td>${c.trigger ? `触发赔付 · 偏离度 ${(c.dev * 100).toFixed(1)}% · 赔付系数 ${(c.coef * 100).toFixed(0)}%` : '未达触发条件，本次不赔'}</td></tr>
+      <tr><th>预计赔付（单次封顶 80% 保额）</th><td>${c.trigger ? wan(c.payout) + ' · T+7 到账' : '—'}</td></tr>
+    </table>
+    <h4>四、已装配保障模块（${mods.length} / 7）</h4>
+    <p style="margin:4px 0 0">${mods.length ? mods.map(m => m.name).join('、') : '—'}</p>
+    <h4>五、保单增信融资测算</h4>
+    <table>
+      <tr><th>授信额度（保额×0.6＋订单×0.4，上限保额 80%）</th><td>${wan(limit)}${raw > cap ? '（已按上限封顶）' : ''}</td></tr>
+      <tr><th>参考年息（3.4%）</th><td>约 ${wan(limit * 0.034)} / 年（以银行审批为准）</td></tr>
+    </table>
+    <div class="sum-foot">口径说明：费率矩阵除 600—700 米 / 3 月 16—30 日（3.21%）与 400—500 米对比档（1.40%）外均为示例值；“偏离度＝(0−气温)÷2.5℃”为演示换算。本摘要仅供三创赛答辩演示，不构成保险合同、保险条款或投资建议，一切以监管报备的条款与费率、以及三方确认的阈值为准。</div>
+  </div>`;
+}
+function buildPrintCard() { document.getElementById('printCard').innerHTML = summaryHTML(); }
+function printSummary() {
+  buildPrintCard();
+  document.body.classList.add('printing');
+  try { window.print(); } finally { setTimeout(() => document.body.classList.remove('printing'), 400); }
+}
+function openSummary() {
+  openModal(modalHead('投保方案摘要卡', '把当前参数算成一页 A4，可打印或另存为 PDF') +
+    `<div class="modal-body">${summaryHTML()}
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin:12px 0 0">
+        <button class="mini-btn" style="margin-top:0" type="button" onclick="printSummary()">🖨 打印 / 另存为 PDF</button>
+      </div>
+      <p class="hint">浏览器弹出打印窗口后，目标打印机选择“另存为 PDF”即可保存；现场也可以直接打印给评委。</p>
+    </div>`);
+}
+window.addEventListener('beforeprint', () => { buildPrintCard(); document.body.classList.add('printing'); });
+window.addEventListener('afterprint', () => document.body.classList.remove('printing'));
+
+/* =========================================================
+   一键导览（按答辩讲述顺序自动走位）
+   ========================================================= */
+const TOUR = [
+  { view: 'home', title: '① 首页：从保一亩田，到保一条链',
+    talk: '各位评委好，我们的项目是“一链一险”——山区特色作物气象指数种植保险。以低温霜冻气象指数为主险、物化成本托底，再按主体条件装配加工流通、质量品牌、后端销售模块，保单还能变成可贷款的信用资产。',
+    setup: () => {} },
+  { view: 'home', title: '② 查作物：输入“茶叶”',
+    talk: '首页可以直接按作物查。比如搜“茶叶”，会弹出作物档案：品种要点、各海拔带的费率速览、理赔规则和可装配的保障。首批纳入的是茶叶、高山蔬菜、道地药材。',
+    setup: () => { state.q = '茶叶'; render(); openCrop('茶叶', CROPS['茶叶']); } },
+  { view: 'rate', title: '③ 费率试算：海拔 × 时段双维定价',
+    talk: '同一县域纯费率能从 1.4% 到 6.4%，相差 4.6 倍。当前选中 600—700 米、3 月 16—30 日：纯费率 3.21%，毛费率 4.79%，亩保费约 60 元，农户自缴 18 元。点热力图任意格子都能切换海拔和时段。',
+    setup: () => { state.alt = 2; state.period = 1; state.k = 1.00; state.area = 5000; state.insuredPerMu = 1250; render(); }, hl: '#heatBox' },
+  { view: 'claim', title: '④ 理赔模拟：把日最低气温拉到 −3℃',
+    talk: '日最低气温 −3℃、持续 5 小时：触发赔付，偏离度超过 60%，赔付系数 80%。按 5,000 亩、亩保额 1,250 元计算，预计赔付 500 万元，T+7 到账，全程不逐户查勘。',
+    setup: () => { state.temp = -3; state.hours = 5; render(); }, hl: '#verdictBox' },
+  { view: 'module', title: '⑤ 模块装配：不满足条件就不放进保单',
+    talk: '选“村集体企业 / 核心企业”，勾上设施、用工、冷链、地标、订单五项条件，7 个模块全部开放。我们的原则是：不满足条件的模块不放进保单，宁可少卖一份，也不做无法履行的承诺。',
+    setup: () => { state.entity = 'core'; state.flags = { facility: true, labor: true, coldchain: true, brand: true, order: true }; render(); }, hl: '#modBox' },
+  { view: 'module', title: '⑥ 点开“冷链在途腐损”看条款',
+    talk: '传统冷藏险只保设备停机；山区更常见的是路断了、车坏了，设备没坏货却坏了。我们把触发改成“时间＋温度”双条件：在途超品类基准 20%，且车厢温度曾超限，才按批次货值赔付。',
+    setup: () => { state.entity = 'core'; state.flags.coldchain = true; render(); openModule('coldchain'); } },
+  { view: 'finance', title: '⑦ 保单融资：保单＋订单双质押',
+    talk: '授信额度＝保额×0.6＋订单×0.4，上限为保额 80%。625 万元保额加上 30 万元订单，测算额度 387 万元，参考年息 3.4%，受托支付、回款进监管账户。',
+    setup: () => { state.area = 5000; state.insuredPerMu = 1250; state.orderAmount = 300000; render(); }, hl: '#finBox' },
+  { view: 'ledger', title: '⑧ 三年账：第 3 年链级转正',
+    talk: '第 1 年亏 2.4 万、第 2 年亏 19.2 万，第 3 年承保转正 12.6 万、链级净收益 35.6 万。硬前提是再保：没有再保，赔付率 200% 时综合成本率会冲到 218%。点“完成导览”即可自由演示。',
+    setup: () => { render(); }, hl: '#ledgerBox' }
+];
+const tour = { on: false, i: 0 };
+
+function clearHl() {
+  document.querySelectorAll('.tour-hl').forEach(el => el.classList.remove('tour-hl'));
+}
+function runTourStep() {
+  const s = TOUR[tour.i];
+  if (!s) return endTour();
+  closeModal();
+  state.view = s.view;
+  if (location.hash !== '#' + s.view) location.hash = s.view;
+  render();
+  if (s.setup) s.setup();
+  clearHl();
+  if (s.hl) {
+    const el = document.querySelector(s.hl);
+    if (el) { el.classList.add('tour-hl'); try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }
+  }
+  renderTour();
+}
+function renderTour() {
+  const root = document.getElementById('tourRoot');
+  if (!tour.on) { root.innerHTML = ''; return; }
+  const s = TOUR[tour.i], last = tour.i === TOUR.length - 1;
+  root.innerHTML = `<div class="tourbar" role="dialog" aria-label="演示导览">
+    <div class="t-top"><span>演示导览 · 第 ${tour.i + 1} / ${TOUR.length} 步</span><span>← → 翻步 · Esc 退出</span></div>
+    <div class="t-title">${s.title}</div>
+    <div class="t-talk">${s.talk}</div>
+    <div class="t-btns">
+      <button type="button" onclick="endTour()">退出</button>
+      <button type="button" onclick="tourPrev()" ${tour.i === 0 ? 'disabled' : ''}>← 上一步</button>
+      <button type="button" class="primary" onclick="tourNext()">${last ? '完成导览' : '下一步 →'}</button>
+    </div></div>`;
+}
+function startTour() {
+  resetState();
+  tour.on = true; tour.i = 0;
+  document.body.classList.add('touring');
+  runTourStep();
+  toast('导览开始：← → 翻步，Esc 退出');
+}
+function tourNext() {
+  if (tour.i >= TOUR.length - 1) { endTour(); toast('导览结束，可继续自由演示'); return; }
+  tour.i++; runTourStep();
+}
+function tourPrev() { if (tour.i > 0) { tour.i--; runTourStep(); } }
+function endTour() {
+  tour.on = false;
+  clearHl();
+  document.body.classList.remove('touring');
+  renderTour();
+  if (state.modal) closeModal();
+}
+
+/* =========================================================
+   键盘快捷键
+   Esc 关闭弹层/退出导览；导览中 ← → 翻步；1–6 切页；T 导览；P 摘要；R 重置；? 帮助
+   ========================================================= */
+document.addEventListener('keydown', e => {
+  const tag = (e.target && e.target.tagName) || '';
+  const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+  if (e.key === 'Escape') {
+    if (state.modal) { closeModal(); return; }
+    if (tour.on) { endTour(); return; }
+    return;
+  }
+  if (tour.on) {
+    if (typing) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); tourNext(); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); tourPrev(); return; }
+    return;
+  }
+  if (typing || state.modal) return;
+  if (e.key >= '1' && e.key <= '6') { go(VIEWS[+e.key - 1][0]); return; }
+  if (e.key === 't' || e.key === 'T') { startTour(); return; }
+  if (e.key === 'p' || e.key === 'P') { openSummary(); return; }
+  if (e.key === 'r' || e.key === 'R') { resetDemo(); return; }
+  if (e.key === '?') { openHelp(); return; }
+});
+
+/* =========================================================
+   渲染与导航
+   ========================================================= */
+const RENDERERS = { home: viewHome, rate: viewRate, claim: viewClaim, module: viewModule, finance: viewFinance, ledger: viewLedger };
+
+function render() {
+  document.getElementById('tabs').innerHTML = VIEWS.map(([k, label]) =>
+    `<button class="${state.view === k ? 'active' : ''}" onclick="go('${k}')">${label}</button>`).join('');
+  document.getElementById('view').innerHTML = RENDERERS[state.view]();
+  window.scrollTo({ top: 0 });
+}
+
+function go(v) { state.view = v; if (location.hash !== '#' + v) location.hash = v; render(); }
+
+function viewFromHash() {
+  const h = (location.hash || '').replace('#', '');
+  return RENDERERS[h] ? h : 'home';
+}
+window.addEventListener('hashchange', () => {
+  const h = viewFromHash();
+  if (h !== state.view) { state.view = h; render(); }
+});
+
+state.view = viewFromHash();
+render();
+</script>
+</body>
+</html>
